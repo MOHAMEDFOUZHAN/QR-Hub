@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRHub | By Maple Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Animations & Custom Styles -->
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: #020617;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            transform: scale(1.02);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased text-slate-200">
+
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-50 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div
+                            class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                            <i class="fas fa-qrcode text-white text-xl"></i>
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight text-white">QR<span
+                                class="text-indigo-400">Hub</span></span>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <div class="relative group">
+                        <button
+                            class="text-sm font-medium text-slate-400 group-hover:text-white transition flex items-center">
+                            Solutions <i class="fas fa-chevron-down ml-1 text-[10px] opacity-50"></i>
+                        </button>
+                        <div class="absolute top-full -left-4 pt-4 hidden group-hover:block w-48">
+                            <div class="glass-card rounded-2xl p-2 border border-white/10 shadow-2xl">
+                                <a href="/register"
+                                    class="block px-4 py-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/5 rounded-xl transition">
+                                    <i class="fas fa-play-circle mr-2 opacity-50"></i>Free Testing</a>
+                                <div class="h-px bg-white/5 my-1 mx-2"></div>
+                                <a href="/solutions/starter"
+                                    class="block px-4 py-2 text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition">Small
+                                    Business</a>
+                                <a href="/solutions/growth"
+                                    class="block px-4 py-2 text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition">Ad
+                                    Agencies</a>
+                                <a href="/solutions/pro"
+                                    class="block px-4 py-2 text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition">Manufacturers</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/pricing"
+                        class="text-sm font-medium text-slate-400 hover:text-white transition">Pricing</a>
+                    {% if session.get('role') %}
+                    <a href="/dashboard"
+                        class="text-sm font-medium text-slate-400 hover:text-white transition">Dashboard</a>
+                    <div class="h-6 w-px bg-white/10 mx-2"></div>
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="text-xs font-semibold px-2 py-1 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">
+                            {{ session.get('role').upper() }}
+                        </span>
+                        <a href="/logout"
+                            class="text-sm text-rose-400 hover:text-rose-300 font-medium transition">Logout</a>
+                    </div>
+                    {% else %}
+                    <a href="/login" class="text-sm font-medium text-slate-400 hover:text-white transition">Login</a>
+                    <a href="/register"
+                        class="btn-premium px-5 py-2.5 rounded-full text-sm font-semibold text-white shadow-lg">Get
+                        Started</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-12 mt-12 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div
+                class="flex items-center justify-center space-x-2 text-slate-500 text-xs font-bold uppercase tracking-widest">
+                <span>A Product of</span>
+                <span class="text-white">Maple Pro</span>
+            </div>
+            <p class="text-slate-600 text-[10px] uppercase tracking-[0.2em]">
+                &copy; 2024 QRHub Operations. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

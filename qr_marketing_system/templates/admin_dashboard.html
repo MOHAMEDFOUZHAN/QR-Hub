@@ -1,0 +1,689 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="space-y-10 pb-20">
+
+    <!-- Dashboard Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/5 pb-8">
+        <div>
+            <h1 class="text-4xl font-extrabold text-white flex items-center">
+                <i class="fas fa-chart-pie text-indigo-500 mr-4"></i>
+                Analytics <span class="text-indigo-400/50 mx-2">/</span> Overview
+            </h1>
+            <p class="text-slate-400 mt-2">
+                Managing performance for <span
+                    class="text-white font-semibold underline decoration-indigo-500 underline-offset-4">{{ brand
+                    }}</span>
+            </p>
+        </div>
+
+        <div class="mt-6 md:mt-0 flex flex-wrap gap-4 items-center">
+            <!-- Period Selector -->
+            <form action="/dashboard" method="GET"
+                class="glass-shadow rounded-2xl flex items-center p-1 border border-white/10 group">
+                <label
+                    class="text-[10px] font-bold text-slate-500 px-4 uppercase tracking-widest group-hover:text-indigo-400 transition">Period</label>
+                <input type="month" name="month" value="{{ selected_month }}" onchange="this.form.submit()"
+                    class="bg-slate-900/50 text-white border-0 rounded-xl px-4 py-2 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            </form>
+
+            <div class="flex gap-3">
+                <a href="/download_report/pdf"
+                    class="glass-card px-5 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-file-pdf text-rose-400"></i> Export PDF
+                </a>
+                <a href="/download_report/excel"
+                    class="glass-card px-5 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-file-excel text-emerald-400"></i> Excel
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tier-1 Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-125 transition duration-500">
+                <i class="fas fa-qrcode text-8xl text-indigo-500"></i>
+            </div>
+            <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4">Total Scans</p>
+            <div class="flex items-end justify-between">
+                <h2 class="text-5xl font-black text-white">{{ metrics.total_scans }}</h2>
+                <span class="text-emerald-400 text-sm font-bold bg-emerald-400/10 px-2 py-1 rounded-lg">
+                    <i class="fas fa-caret-up mr-1"></i> +12%
+                </span>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl group">
+            <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4">Bookings</p>
+            <div class="flex items-end justify-between">
+                <h2 class="text-5xl font-black text-white">{{ metrics.total_bookings }}</h2>
+                <i class="fas fa-calendar-check text-indigo-500/20 text-3xl"></i>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl">
+            <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4">Conversion</p>
+            <div class="flex items-end justify-between">
+                <h2 class="text-5xl font-black text-white">{{ metrics.conversion_rate }}%</h2>
+                <div class="w-20 bg-slate-800 h-2 rounded-full mb-3 ml-4 overflow-hidden">
+                    <div class="bg-indigo-500 h-full rounded-full" style="width: {{ metrics.conversion_rate }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl bg-indigo-500/5 border-indigo-500/20">
+            <p class="text-indigo-400/60 text-xs font-bold uppercase tracking-widest mb-4">Your Plan</p>
+            <div class="flex flex-col">
+                <h2 class="text-3xl font-bold text-white mb-2 uppercase tracking-tighter">{{ session.get('role', 'Free')
+                    }}</h2>
+                <a href="/pricing" class="text-indigo-400 text-xs font-bold hover:underline">Upgrade Now <i
+                        class="fas fa-chevron-right ml-1"></i></a>
+            </div>
+        </div>
+    </div>
+
+    {% if plan.name == 'Pro/Enterprise' or session['role'] == 'admin' %}
+    <!-- Enterprise Automation Console (Choice B: Heavy Metal API) -->
+    <div class="glass-card p-8 rounded-[2.5rem] mb-12 border border-emerald-500/20 bg-emerald-500/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="space-y-2">
+                <div class="flex items-center space-x-3">
+                    <span
+                        class="bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Choice
+                        B: Automation API</span>
+                    <h2 class="text-2xl font-extrabold text-white">Factory Console</h2>
+                </div>
+                <p class="text-slate-400 text-sm">Automate your factory line. Link your batch printers directly to our
+                    generation engine.</p>
+            </div>
+            <div class="flex items-center gap-4 w-full md:w-auto">
+                <div
+                    class="bg-slate-950 border border-white/10 p-4 rounded-2xl flex-1 md:w-80 font-mono text-xs text-emerald-400 truncate">
+                    {{ user.api_key if user.api_key else '••••••••••••••••••••••••••••••••' }}
+                </div>
+                <form action="/generate_api_key" method="POST">
+                    <button class="btn-premium px-6 py-4 rounded-2xl text-xs font-bold whitespace-nowrap">
+                        <i class="fas fa-sync-alt mr-2"></i> Refresh Key
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white/5 flex gap-4 overflow-x-auto">
+            <code
+                class="bg-black/40 p-3 rounded-xl text-[10px] text-slate-500 whitespace-nowrap">POST /api/v1/generate</code>
+            <code
+                class="bg-black/40 p-3 rounded-xl text-[10px] text-slate-500 whitespace-nowrap">Header: X-API-KEY: [YOUR_KEY]</code>
+            <code
+                class="bg-black/40 p-3 rounded-xl text-[10px] text-slate-500 whitespace-nowrap">Body: { "phone": "...", "campaign_name": "Batch_001" }</code>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Main Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 glass-card p-8 rounded-[2.5rem]">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-xl font-bold text-white flex items-center">
+                    <span class="w-1 h-6 bg-indigo-500 rounded-full mr-3"></span>
+                    Activity Overview
+                </h3>
+            </div>
+            <div class="h-80">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <h3 class="text-xl font-bold text-white mb-10 flex items-center">
+                <span class="w-1 h-6 bg-purple-500 rounded-full mr-3"></span>
+                Device Distribution
+            </h3>
+            <div class="h-64 flex flex-col justify-center">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary Insights & Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Peak Times -->
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <h3 class="text-xl font-bold text-white mb-10 flex items-center">
+                <i class="fas fa-clock text-amber-500/50 mr-3"></i>
+                Peak Engagement
+            </h3>
+            <div class="h-64">
+                <canvas id="hourlyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Logs -->
+        <div class="lg:col-span-2 glass-card p-8 rounded-[2.5rem] overflow-hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-list text-emerald-500/50 mr-3"></i>
+                    Recent Streams
+                </h3>
+                <span
+                    class="text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full animate-pulse border border-emerald-500/20">LIVE
+                    FEED</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr
+                            class="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em] border-b border-white/5">
+                            <th class="pb-4">TIMESTAMP</th>
+                            <th class="pb-4">PLATFORM</th>
+                            <th class="pb-4">SOURCE IP</th>
+                            <th class="pb-4 text-right">STATE</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        {% for scan in recent_scans %}
+                        <tr class="group hover:bg-white/[0.02] transition">
+                            <td class="py-5 font-mono text-xs text-slate-300">{{ scan.scanned_at.strftime('%H:%M:%S') }}
+                            </td>
+                            <td class="py-5">
+                                <span class="text-xs font-semibold px-2 py-1 bg-slate-800 rounded-lg text-slate-300">
+                                    <i
+                                        class="fas fa-{{ 'mobile-alt' if scan.device == 'Mobile' else 'laptop' }} mr-2 opacity-50"></i>{{
+                                    scan.device or 'Unknown' }}
+                                </span>
+                            </td>
+                            <td class="py-5 font-mono text-xs text-indigo-400/70">{{ scan.ip_address or 'Hidden' }}</td>
+                            <td class="py-5 text-right">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hubs Section -->
+    <div class="glass-card rounded-[3rem] overflow-hidden border border-white/10">
+        <div class="p-10 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-white">Your Intelligent Hubs</h3>
+            <button onclick="toggleCampaignForm()"
+                class="btn-premium px-6 py-3 rounded-2xl text-sm font-bold text-white flex items-center shadow-lg">
+                <i class="fas fa-plus mr-2"></i> Create New Hub
+            </button>
+        </div>
+
+        <div id="campaignFormContainer" class="hidden p-10 bg-slate-900/50 border-b border-white/5 fade-in">
+            <form action="/generate_qr" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest">Brand /
+                        Label</label>
+                    <input type="text" name="brand" value="{{ brand if brand != 'All_Brands' else '' }}"
+                        placeholder="e.g. Nike"
+                        class="w-full bg-slate-950 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-indigo-500 transition"
+                        {% if session['role'] !='admin' %} readonly {% endif %} required>
+                </div>
+                <div class="space-y-4">
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest">Target
+                        WhatsApp</label>
+                    <input type="text" name="phone" placeholder="919999999999"
+                        class="w-full bg-slate-950 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-indigo-500 transition"
+                        required>
+                </div>
+
+                <!-- Idea 1: AI Waiter Configuration -->
+                {% if plan.name in ['Starter', 'Professional', 'Growth', 'Pro/Enterprise'] or session['role'] == 'admin'
+                %}
+                <div
+                    class="md:col-span-2 space-y-4 bg-indigo-500/5 p-8 rounded-[2.5rem] border border-indigo-500/20 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition">
+                        <i class="fas fa-brain text-9xl text-indigo-500"></i>
+                    </div>
+
+                    <div
+                        class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
+                        <div>
+                            <label class="text-xl font-black text-white flex items-center mb-2">
+                                <i class="fas fa-microchip mr-3 text-indigo-400"></i> AI Brain Implant
+                            </label>
+                            <p class="text-slate-400 text-sm max-w-md">Paste your entire product catalog, menu, or SOPs
+                                here. Hubie will memorize it Instantly.</p>
+                        </div>
+                        <span
+                            class="text-[10px] font-bold bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-4 py-2 rounded-xl uppercase tracking-widest shadow-lg shadow-indigo-500/20">
+                            Neural Engine Active
+                        </span>
+                    </div>
+
+                    <div class="relative z-10">
+                        <textarea name="ai_knowledge" rows="8"
+                            placeholder="PASTE HERE:&#10;• Your Full Restaurant Menu (with prices/ingredients)&#10;• Return Policy & Warranty Terms&#10;• Product Technical Specifications&#10;&#10;Example:&#10;'The Spicy Tuna Roll costs $12. It contains tuna, mayo, and chili oil. It is NOT gluten-free.'"
+                            class="w-full bg-slate-950 border border-white/10 rounded-2xl p-6 text-slate-300 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition font-mono leading-relaxed shadow-inner custom-scrollbar"></textarea>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Growth Magic: UTM Param Injection -->
+                {% if plan.name in ['Growth', 'Pro/Enterprise'] or session['role'] == 'admin' %}
+                <div
+                    class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6 bg-purple-500/5 p-6 rounded-3xl border border-purple-500/10">
+                    <div class="md:col-span-3 mb-2">
+                        <label class="text-sm font-bold text-purple-400 flex items-center">
+                            <i class="fas fa-filter mr-2"></i> Scientific UTM Attribution
+                        </label>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">utm_source</label>
+                        <input type="text" name="utm_source" placeholder="e.g. newspaper_ad"
+                            class="w-full bg-slate-950 border border-white/5 rounded-xl p-3 text-white text-xs focus:border-purple-500 transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">utm_medium</label>
+                        <input type="text" name="utm_medium" placeholder="e.g. qr_print"
+                            class="w-full bg-slate-950 border border-white/5 rounded-xl p-3 text-white text-xs focus:border-purple-500 transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">utm_campaign</label>
+                        <input type="text" name="utm_campaign_name" placeholder="e.g. winter_sale_2024"
+                            class="w-full bg-slate-950 border border-white/5 rounded-xl p-3 text-white text-xs focus:border-purple-500 transition">
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Idea 2: Ad Guy (Pixel) & Idea 3: Factory (Leads) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:col-span-2">
+                    {% if plan.name in ['Professional', 'Growth', 'Pro/Enterprise'] or session['role'] == 'admin' %}
+                    <div class="space-y-4">
+                        <label
+                            class="block text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center">
+                            <i class="fab fa-facebook mr-2 text-blue-400"></i> Meta/Google Pixel ID
+                        </label>
+                        <input type="text" name="pixel_id" placeholder="e.g. 1234567890"
+                            class="w-full bg-slate-950 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+                    {% endif %}
+
+                    {% if plan.name in ['Pro/Enterprise'] or session['role'] == 'admin' %}
+                    <div class="space-y-6 flex flex-col justify-center">
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" name="collect_leads"
+                                class="w-5 h-5 rounded border-white/10 bg-slate-950 text-indigo-600 focus:ring-0 focus:ring-offset-0">
+                            <span class="text-sm font-bold text-slate-300 group-hover:text-white transition">Enable Lead
+                                Capture Form</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" name="show_verification"
+                                class="w-5 h-5 rounded border-white/10 bg-slate-950 text-indigo-600 focus:ring-0 focus:ring-offset-0">
+                            <span class="text-sm font-bold text-slate-300 group-hover:text-white transition">Show
+                                Product Verified Badge</span>
+                        </label>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if session['role'] == 'admin' %}
+                <div class="md:col-span-2 grid grid-cols-2 gap-8 pt-4">
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-indigo-500/50 uppercase tracking-widest">Portal
+                            Username</label>
+                        <input type="text" name="client_username"
+                            class="w-full bg-indigo-500/5 border border-indigo-500/20 rounded-2xl p-4 text-white">
+                    </div>
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-indigo-500/50 uppercase tracking-widest">Portal
+                            Password</label>
+                        <input type="password" name="client_password"
+                            class="w-full bg-indigo-500/5 border border-indigo-500/20 rounded-2xl p-4 text-white">
+                    </div>
+                </div>
+                {% endif %}
+                <div class="md:col-span-2 pt-4">
+                    <button type="submit"
+                        class="w-full btn-premium py-5 rounded-2xl text-white font-bold text-lg shadow-xl shadow-indigo-500/20">
+                        Launch Intelligent Hub
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="overflow-x-auto p-4">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">
+                        <th class="px-6 py-6 border-b border-white/5">ACTIVE HUB</th>
+                        <th class="px-6 py-6 border-b border-white/5">BOOKINGS (MANUAL)</th>
+                        <th class="px-6 py-6 border-b border-white/5">TOTAL SCANS</th>
+                        <th class="px-6 py-6 border-b border-white/5">ASSET</th>
+                        <th class="px-6 py-6 border-b border-white/5">FEEDBACK</th>
+                        <th class="px-6 py-6 border-b border-white/5 text-right">OPERATIONS</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {% for c in campaigns %}
+                    <tr class="group hover:bg-white/[0.01] transition">
+                        <td class="px-6 py-8">
+                            <div class="flex flex-col">
+                                <span class="text-white font-bold text-lg">{{ c.brand }}</span>
+                                <span class="text-slate-500 text-xs">{{ c.platform }} Channel</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-8">
+                            <form action="/update_bookings" method="POST" class="flex items-center space-x-2">
+                                <input type="hidden" name="campaign_id" value="{{ c.id }}">
+                                <input type="number" name="bookings" value="{{ c.bookings }}"
+                                    class="w-20 bg-slate-900 border border-white/10 rounded-xl py-2 px-3 text-center text-white font-bold focus:border-indigo-500 transition"
+                                    onchange="this.form.submit()">
+                                <i class="fas fa-sync text-[10px] text-slate-700"></i>
+                            </form>
+                        </td>
+                        <td class="px-6 py-8">
+                            <span class="text-2xl font-black text-white/80">{{ c.scans }}</span>
+                        </td>
+                        <td class="px-6 py-8">
+                            <button onclick="openQRModal('{{ c.qr_image }}', '{{ c.brand }}')"
+                                class="w-12 h-12 glass-card rounded-xl flex items-center justify-center hover:border-indigo-500 transition">
+                                <i class="fas fa-qrcode text-indigo-400 text-xl"></i>
+                            </button>
+                        </td>
+                        <td class="px-6 py-8">
+                            <button onclick="openMsgModal('{{ c.id }}', '{{ c.brand }}')"
+                                class="relative w-12 h-12 glass-card rounded-xl flex items-center justify-center hover:border-purple-500 transition">
+                                <i class="fas fa-comments text-purple-400 text-xl"></i>
+                                {% if c.messages|selectattr("is_read", "equalto", False)|selectattr("sender_role", "ne",
+                                session["role"])|list|length > 0 %}
+                                <span
+                                    class="absolute -top-1 -right-1 w-3 h-3 bg-rose-500 rounded-full border-2 border-slate-950 animate-bounce"></span>
+                                {% endif %}
+                            </button>
+                        </td>
+                        <td class="px-6 py-8 text-right">
+                            {% if session['role'] == 'admin' %}
+                            <a href="/delete_campaign/{{ c.id }}"
+                                class="text-rose-500/50 hover:text-rose-500 text-xs font-bold transition uppercase tracking-widest"
+                                onclick="return confirm('Archive this Hub?')">
+                                Archive
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Customer Leads Section (Idea 3: Factory) -->
+    {% if plan.name == 'Pro/Enterprise' or session['role'] == 'admin' %}
+    <div class="glass-card rounded-[3rem] overflow-hidden border border-white/10 mt-12 mb-12">
+        <div class="p-10 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-white">Customer Leads <span
+                    class="text-xs bg-indigo-500/20 text-indigo-400 px-3 py-1 rounded-full ml-3 uppercase tracking-tighter">{{
+                    plan.name }}</span>
+            </h3>
+            <div class="text-slate-500 text-sm font-bold flex items-center">
+                <i class="fas fa-users mr-2 text-indigo-400"></i> {{ leads|length if leads else 0 }} Captured
+            </div>
+        </div>
+        <div class="overflow-x-auto p-4">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">
+                        <th class="px-6 py-6 border-b border-white/5">CUSTOMER</th>
+                        <th class="px-6 py-6 border-b border-white/5">EMAIL</th>
+                        <th class="px-6 py-6 border-b border-white/5">DATE</th>
+                        <th class="px-6 py-6 border-b border-white/5 text-right">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {% for lead in leads %}
+                    <tr class="group hover:bg-white/[0.01] transition">
+                        <td class="px-6 py-6">
+                            <span class="text-white font-bold">{{ lead.name or 'Unknown' }}</span>
+                        </td>
+                        <td class="px-6 py-6">
+                            <span class="text-slate-300 font-mono text-xs">{{ lead.email }}</span>
+                        </td>
+                        <td class="px-6 py-6">
+                            <span class="text-slate-500 text-xs">{{ lead.created_at.strftime('%b %d, %Y') }}</span>
+                        </td>
+                        <td class="px-6 py-6 text-right">
+                            <span
+                                class="text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-md uppercase tracking-widest">Verified</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="py-20 text-center">
+                            <div class="opacity-10 mb-4"><i class="fas fa-database text-6xl"></i></div>
+                            <p class="text-slate-600 uppercase tracking-widest text-[10px] font-bold">No leads captured
+                                in this timeframe.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal Overlays -->
+<div id="msgModal"
+    class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-[100] flex items-center justify-center p-4">
+    <div class="glass-card rounded-[2.5rem] w-full max-w-xl flex flex-col h-[600px] overflow-hidden shadow-2xl">
+        <div class="p-8 border-b border-white/10 flex justify-between items-center bg-white/[0.02]">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-purple-600 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-paper-plane text-white text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white" id="msgModalTitle">Conversations</h3>
+            </div>
+            <button onclick="closeMsgModal()"
+                class="w-10 h-10 rounded-full hover:bg-white/10 transition flex items-center justify-center">
+                <i class="fas fa-times text-slate-400"></i>
+            </button>
+        </div>
+        <div id="msgContainer" class="flex-1 overflow-y-auto p-8 space-y-6">
+            <div class="text-center py-20 text-slate-500">Wait for stream...</div>
+        </div>
+        <div class="p-6 border-t border-white/10 bg-slate-900/50">
+            <form onsubmit="sendMessage(event)" class="flex gap-4">
+                <input type="text" id="msgInput" placeholder="Write something inspiring..."
+                    class="flex-1 bg-slate-950 border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-indigo-500 transition shadow-inner"
+                    autocomplete="off">
+                <button type="submit"
+                    class="btn-premium w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition">
+                    <i class="fas fa-chevron-right text-white text-xl"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="qrModal"
+    class="fixed inset-0 bg-slate-950/90 backdrop-blur-xl hidden z-[100] flex items-center justify-center p-4 transition-all duration-300 opacity-0 transform scale-95">
+    <div class="relative glass-card rounded-[3rem] p-12 max-w-sm w-full text-center shadow-2xl">
+        <button onclick="closeQRModal()" class="absolute top-6 right-6 text-slate-500 hover:text-white transition">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+        <h3 class="text-2xl font-bold text-white mb-2" id="modalCampaignName">Production Link</h3>
+        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-10">Intelligent QR Asset</p>
+
+        <div class="bg-white p-6 rounded-[2rem] inline-block mb-10 shadow-2xl shadow-indigo-500/20">
+            <img id="modalQRImage" src="" class="w-64 h-64 object-contain">
+        </div>
+
+        <a id="modalDownloadLink" href="" download
+            class="btn-premium w-full py-5 rounded-2xl text-white font-bold shadow-xl block">
+            <i class="fas fa-download mr-2"></i> Download Asset
+        </a>
+    </div>
+</div>
+
+<script>
+    function toggleCampaignForm() {
+        const form = document.getElementById('campaignFormContainer');
+        form.classList.toggle('hidden');
+    }
+
+    let currentCampaignId = null;
+
+    function openMsgModal(cId, brand) {
+        currentCampaignId = cId;
+        document.getElementById("msgModalTitle").innerText = "Strategy Chat: " + brand;
+        document.getElementById("msgModal").classList.remove("hidden");
+        loadMessages();
+    }
+
+    function closeMsgModal() {
+        document.getElementById("msgModal").classList.add("hidden");
+        currentCampaignId = null;
+    }
+
+    async function loadMessages() {
+        if (!currentCampaignId) return;
+        const container = document.getElementById("msgContainer");
+        try {
+            const res = await fetch(`/api/messages/${currentCampaignId}`);
+            const msgs = await res.json();
+            if (msgs.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 opacity-30"><i class="fas fa-ghost text-4xl mb-4"></i><p>Echoes in the void...</p></div>`;
+                return;
+            }
+            container.innerHTML = msgs.map(m => {
+                const isMe = m.role === "{{ session['role'] }}";
+                return `
+                    <div class="flex ${isMe ? 'justify-end' : 'justify-start'} animate-fade-in">
+                        <div class="max-w-[85%] rounded-[1.5rem] p-5 shadow-xl ${isMe ? 'bg-indigo-600 text-white rounded-tr-none shadow-indigo-500/20' : 'bg-slate-800 text-slate-200 border border-white/5 rounded-tl-none'}">
+                            <p class="leading-relaxed">${m.content}</p>
+                            <p class="text-[9px] font-bold mt-2 opacity-40 uppercase tracking-widest text-right">${m.timestamp}</p>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            container.scrollTop = container.scrollHeight;
+        } catch (e) { console.error(e); }
+    }
+
+    async function sendMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById("msgInput");
+        if (!input.value.trim()) return;
+        try {
+            await fetch("/api/messages/send", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ campaign_id: currentCampaignId, content: input.value.trim() })
+            });
+            input.value = "";
+            loadMessages();
+        } catch (e) { }
+    }
+
+    function openQRModal(img, name) {
+        const m = document.getElementById('qrModal');
+        document.getElementById('modalQRImage').src = '/static/qr_codes/' + img;
+        document.getElementById('modalDownloadLink').href = '/static/qr_codes/' + img;
+        document.getElementById('modalCampaignName').innerText = name;
+        m.classList.remove('hidden');
+        setTimeout(() => m.classList.remove('opacity-0', 'scale-95'), 10);
+    }
+
+    function closeQRModal() {
+        const m = document.getElementById('qrModal');
+        m.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => m.classList.add('hidden'), 300);
+    }
+
+    // Charting Engine
+    const chartData = {
+        dates: JSON.parse('{{ charts.dates | safe }}'),
+        counts: JSON.parse('{{ charts.counts | safe }}'),
+        dev_labels: JSON.parse('{{ charts.dev_labels | safe }}'),
+        dev_data: JSON.parse('{{ charts.dev_data | safe }}'),
+        hourly_labels: JSON.parse('{{ charts.hourly_labels | safe }}'),
+        hourly_data: JSON.parse('{{ charts.hourly_data | safe }}')
+    };
+
+    Chart.defaults.font.family = "'Outfit', sans-serif";
+    Chart.defaults.color = 'rgba(255,255,255,0.4)';
+
+    // Activity Line Chart
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: chartData.dates,
+            datasets: [{
+                data: chartData.counts,
+                borderColor: '#6366f1',
+                borderWidth: 4,
+                tension: 0.4,
+                pointRadius: 0,
+                fill: true,
+                backgroundColor: (ctx) => {
+                    const g = ctx.ctx.createLinearGradient(0, 0, 0, 300);
+                    g.addColorStop(0, 'rgba(99, 102, 241, 0.2)');
+                    g.addColorStop(1, 'rgba(99, 102, 241, 0)');
+                    return g;
+                }
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, border: { display: false } },
+                x: { grid: { display: false }, border: { display: false } }
+            }
+        }
+    });
+
+    // Device Chart
+    new Chart(document.getElementById('doughnutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: chartData.dev_labels,
+            datasets: [{
+                data: chartData.dev_data,
+                backgroundColor: ['#6366f1', '#a855f7', '#ec4899', '#f59e0b'],
+                borderWidth: 0,
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '80%',
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 30 } }
+            }
+        }
+    });
+
+    // Hourly Bar Chart
+    new Chart(document.getElementById('hourlyChart'), {
+        type: 'bar',
+        data: {
+            labels: chartData.hourly_labels,
+            datasets: [{
+                data: chartData.hourly_data,
+                backgroundColor: 'rgba(99, 102, 241, 0.5)',
+                borderRadius: 10,
+                hoverBackgroundColor: '#6366f1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

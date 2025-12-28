@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-12">
+    <div class="glass-card p-10 rounded-3xl border border-white/10 shadow-2xl">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-white mb-2">Welcome Back</h2>
+            <p class="text-slate-400">Sign in to your QRHub account</p>
+        </div>
+
+        {% if error %}
+        <div
+            class="bg-rose-500/10 border border-rose-500/50 text-rose-400 p-4 rounded-xl mb-6 text-sm flex items-center">
+            <i class="fas fa-exclamation-circle mr-3"></i>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-6">
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-2">Username</label>
+                <div class="relative">
+                    <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                    <input type="text" name="username" required
+                        class="w-full bg-slate-900/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                        placeholder="Enter your username">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-2">Password</label>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                    <input type="password" name="password" required
+                        class="w-full bg-slate-900/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                        placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit"
+                class="w-full btn-premium py-4 rounded-xl text-white font-bold shadow-lg shadow-indigo-500/20 active:scale-95 transition">
+                Sign In
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p class="text-slate-500 text-sm">
+                Don't have an account?
+                <a href="/register"
+                    class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-4">Create
+                    one</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

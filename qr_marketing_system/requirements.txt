@@ -1,0 +1,6 @@
+flask
+qrcode[pil]
+fpdf
+openpyxl
+Flask-SQLAlchemy
+psycopg2-binary

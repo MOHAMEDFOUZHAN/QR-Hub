@@ -1,0 +1,6 @@
+{% extends "admin_dashboard.html" %}
+
+{# Client inherits admin dashboard but might have subtle overrides if needed #}
+{# Currently they share the exact same structure as the logic handles the differences (e.g. Delete button visibility) #}
+
+{# In Flask, if we just extend without overriding blocks, it renders the parent content #}

@@ -1,0 +1,226 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% set theme = {
+'Free': 'slate',
+'Starter': 'indigo',
+'Professional': 'blue',
+'Growth': 'purple',
+'Pro/Enterprise': 'emerald',
+'Enterprise': 'emerald'
+}.get(selected_plan, 'indigo') %}
+
+<div class="max-w-4xl mx-auto py-20 px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left Side: Branding & Context -->
+        <div class="hidden lg:block space-y-8">
+            <span
+                class="px-4 py-2 rounded-full bg-{{ theme }}-500/10 text-{{ theme }}-400 text-xs font-bold uppercase tracking-widest border border-{{ theme }}-500/20">
+                Onboarding: {{ selected_plan }}
+            </span>
+            <h1 class="text-5xl font-black text-white leading-tight">
+                Secure your <br><span class="text-gradient">Digital Territory</span>
+            </h1>
+            <p class="text-slate-400 text-lg leading-relaxed">
+                We've calibrated our platform for your <span class="text-white font-semibold">{% if selected_plan ==
+                    'Growth' %}Agency Intelligence{% elif selected_plan == 'Enterprise' %}Industrial Power{% else
+                    %}Growth Journey{% endif %}</span>.
+                Complete your profile to unlock scientific tracking.
+            </p>
+
+            <ul class="space-y-4">
+                <li class="flex items-center text-slate-300">
+                    <div class="w-8 h-8 rounded-lg bg-{{ theme }}-500/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-shield-check text-{{ theme }}-400"></i>
+                    </div>
+                    Encrypted Session Vault
+                </li>
+                <li class="flex items-center text-slate-300">
+                    <div class="w-8 h-8 rounded-lg bg-{{ theme }}-500/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-bolt text-{{ theme }}-400"></i>
+                    </div>
+                    Instant QR Hub Activation
+                </li>
+                <li class="flex items-center text-slate-300">
+                    <div class="w-8 h-8 rounded-lg bg-{{ theme }}-500/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-network text-{{ theme }}-400"></i>
+                    </div>
+                    Scientific Attribution Ready
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Side: The Form -->
+        <div class="glass-card p-10 rounded-[3rem] border border-white/10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-{{ theme }}-500/10 blur-[80px]"></div>
+
+            <div class="text-center lg:text-left mb-8">
+                <h2 class="text-3xl font-bold text-white mb-2">Create Account</h2>
+                <p class="text-slate-500 text-sm italic">Configuring tools for <b>{{ selected_plan }}</b> access.</p>
+            </div>
+
+            {% if error %}
+            <div
+                class="bg-rose-500/10 border border-rose-500/50 text-rose-400 p-4 rounded-xl mb-6 text-sm flex items-center">
+                <i class="fas fa-exclamation-circle mr-3"></i>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="space-y-5">
+                <!-- Group 1: Core Credentials -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label
+                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Username</label>
+                        <input type="text" name="username" required class="form-input-premium w-full"
+                            placeholder="handle">
+                    </div>
+                    <div class="space-y-2">
+                        <label
+                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Password</label>
+                        <input type="password" name="password" required class="form-input-premium w-full"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Contact
+                        Email</label>
+                    <input type="email" name="email" required class="form-input-premium w-full"
+                        placeholder="ceo@company.com">
+                </div>
+
+                <div class="h-px bg-white/5 my-4"></div>
+
+                <!-- Group 2: Business Intelligence (Dynamic) -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-{{ theme }}-400 uppercase tracking-widest ml-2">Brand /
+                            Enterprise Name</label>
+                        <input type="text" name="brand" required
+                            class="form-input-premium w-full border-{{ theme }}-500/20"
+                            placeholder="e.g. Nike, AdAgitators">
+                    </div>
+
+                    {% if selected_plan == 'Starter' %}
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Primary
+                            Sector</label>
+                        <select name="business_sector" class="form-input-premium w-full appearance-none">
+                            <option value="Retail">Retail Store</option>
+                            <option value="Consulting">Consulting / Service</option>
+                            <option value="Hospitality">Restaurant / Cafe</option>
+                            <option value="Creator">Content Creator</option>
+                        </select>
+                    </div>
+                    {% elif selected_plan == 'Professional' %}
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Primary
+                            Conversion Goal</label>
+                        <input type="text" name="target_goal" class="form-input-premium w-full"
+                            placeholder="e.g. Newsletter Signups, Store Visits">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Current
+                            Follower Count (Est)</label>
+                        <input type="number" name="reach" class="form-input-premium w-full" placeholder="10000">
+                    </div>
+                    {% elif selected_plan == 'Growth' %}
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Active
+                            Clients Base</label>
+                        <select name="client_count" class="form-input-premium w-full appearance-none">
+                            <option value="1-5">1-5 Clients</option>
+                            <option value="5-20">5-20 Clients</option>
+                            <option value="20+">Empire Level (20+)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Agency
+                            Focus</label>
+                        <input type="text" name="business_sector" class="form-input-premium w-full"
+                            placeholder="e.g. Fashion, Real Estate">
+                    </div>
+                    {% elif selected_plan in ['Enterprise', 'Pro/Enterprise'] %}
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Expected
+                            Monthly Scans</label>
+                        <input type="text" name="volume" class="form-input-premium w-full" placeholder="100k+">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-2">Technical
+                            Integration Requirement</label>
+                        <select name="api_access" class="form-input-premium w-full appearance-none">
+                            <option value="Hub-Only">Hub Dashboard Only</option>
+                            <option value="API-Full">Full REST API Access</option>
+                            <option value="White-Label">White-Label Subdomain</option>
+                        </select>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit"
+                        class="w-full bg-{{ theme }}-600 hover:bg-{{ theme }}-500 text-white font-black py-5 rounded-2xl shadow-xl shadow-{{ theme }}-600/20 active:scale-95 transition-all text-lg tracking-tight">
+                        Activate {{ selected_plan }} Access
+                    </button>
+                    <p class="text-center text-[10px] text-slate-500 mt-4 uppercase tracking-[0.2em]">Secure Industrial
+                        Connection • TLS 1.3</p>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center pt-8 border-t border-white/5">
+                <p class="text-slate-500 text-xs uppercase font-bold tracking-widest">
+                    Already a member?
+                    <a href="/login"
+                        class="text-{{ theme }}-400 hover:text-white transition decoration-{{ theme }}-500 underline underline-offset-4 ml-2">Open
+                        Command Center</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .form-input-premium {
+        background: #020617;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        padding: 1rem;
+        color: white;
+        transition: all 0.3s;
+        font-size: 0.875rem;
+        width: 100%;
+        display: block;
+    }
+
+    .form-input-premium:focus {
+        border-color: var(--theme-color, #4f46e5);
+        outline: none;
+        box-shadow: 0 0 20px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    select.form-input-premium {
+        padding-right: 2rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1rem;
+    }
+</style>
+
+<script>
+    const themes = {
+        'Free': '#64748b',
+        'Starter': '#6366f1',
+        'Professional': '#3b82f6',
+        'Growth': '#a855f7',
+        'Enterprise': '#10b981',
+        'Pro/Enterprise': '#10b981'
+    };
+    document.documentElement.style.setProperty('--theme-color', themes['{{ selected_plan }}'] || '#6366f1');
+</script>
+{% endblock %}

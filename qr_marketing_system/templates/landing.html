@@ -1,0 +1,189 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="space-y-32">
+    <!-- Hero Section -->
+    <section class="pt-20 text-center relative">
+        <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-indigo-600/10 blur-[100px] -z-10">
+        </div>
+        <div class="flex items-center justify-center space-x-2 mb-6 animate-bounce">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.5em]">A Product of</span>
+            <span class="text-[10px] font-black text-indigo-400 uppercase tracking-[0.5em]">Maple Pro</span>
+        </div>
+        <h1 class="text-7xl md:text-9xl font-black mb-8 tracking-tighter leading-[0.9]">
+            THE HUB OF <br>
+            <span class="text-gradient">OPERATIONS.</span>
+        </h1>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+            Stop losing customers at the scan. QRHub automates your retail, marketing, and factory processes with AI
+            intelligence and scientific tracking.
+        </p>
+        <div class="flex flex-wrap justify-center gap-6 mb-20">
+            <a href="/pricing"
+                class="btn-premium px-12 py-6 rounded-[2rem] text-xl font-bold text-white shadow-2xl flex items-center group">
+                Deploy Your Operation
+                <i class="fas fa-bolt ml-3"></i>
+            </a>
+            <a href="/solutions/starter"
+                class="glass-card px-12 py-6 rounded-[2rem] text-xl font-bold text-white border border-white/5 hover:bg-white/10 transition">
+                Watch Demo
+            </a>
+        </div>
+
+        <!-- Dashboard Sneak Peak -->
+        <div class="max-w-6xl mx-auto relative group">
+            <div
+                class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-[3rem] blur opacity-20 transition duration-1000 group-hover:opacity-40">
+            </div>
+            <img src="/static/reports/saas_dashboard_mockup.png"
+                class="relative rounded-[2.5rem] border border-white/10 shadow-2xl" alt="Dashboard Preview">
+        </div>
+    </section>
+
+    <!-- The Intelligence Engine -->
+    <section class="py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div class="space-y-8">
+                <span class="text-indigo-400 font-bold uppercase tracking-[0.3em] text-xs">The Technology</span>
+                <h2 class="text-5xl font-extrabold text-white leading-tight">Built for <br> <span
+                        class="text-gradient">Scientific ROI.</span></h2>
+                <p class="text-slate-400 text-lg">We don't just count scans. Our engine captures rich metadata, triggers
+                    advertisement pixels, and routes customers through AI handlers in milliseconds.</p>
+
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div
+                            class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 shrink-0">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Gemini AI Waiter</h4>
+                            <p class="text-sm text-slate-500">Instant, professional responses based on your business
+                                knowledge base.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div
+                            class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400 shrink-0">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">UTM Persistent Tracking</h4>
+                            <p class="text-sm text-slate-500">Know which flyer in which location is making you money.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div
+                            class="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-400 shrink-0">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Anti-Fake Verification</h4>
+                            <p class="text-sm text-slate-500">Protect your brand value with instant product authenticity
+                                checks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-1 text-center rounded-[3rem] overflow-hidden">
+                <div class="bg-slate-950 p-12 rounded-[2.8rem]">
+                    <div class="inline-block p-8 bg-white rounded-[2.5rem] mb-8 shadow-2xl shadow-indigo-500/20">
+                        <i class="fas fa-qrcode text-8xl text-slate-950"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[10px] text-slate-600 font-bold uppercase tracking-widest">SCAN TO ACTIVATE</p>
+                        <h3 class="text-3xl font-black text-white italic">"CONVERT SCANS <br> INTO DOLLARS."</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Split -->
+    <section class="py-20 text-center">
+        <h2 class="text-5xl font-extrabold text-white mb-20">Find Your <span class="text-gradient">Operation
+                Profile</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Pillar 1 -->
+            <div
+                class="glass-card p-12 rounded-[3.5rem] border border-indigo-500/10 hover:bg-indigo-500/[0.03] transition-all flex flex-col items-center">
+                <div class="w-20 h-20 bg-indigo-500/20 rounded-3xl flex items-center justify-center mb-8">
+                    <i class="fas fa-store text-indigo-400 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Retail Mastery</h3>
+                <p class="text-slate-500 text-sm mb-10 flex-grow leading-relaxed">The AI Waiter manages your tables,
+                    orders, and FAQs while you sleep. Perfect for cafes, salons, and local gems.</p>
+                <a href="/solutions/starter"
+                    class="w-full py-4 rounded-3xl bg-indigo-600/10 text-indigo-400 font-bold hover:bg-indigo-600 hover:text-white transition">Explore
+                    Retail</a>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div
+                class="glass-card p-12 rounded-[3.5rem] border border-purple-500/10 hover:bg-purple-500/[0.03] transition-all flex flex-col items-center relative overflow-hidden">
+                <div
+                    class="absolute top-0 right-0 bg-purple-500 text-white text-[10px] font-bold px-6 py-2 rounded-bl-3xl uppercase tracking-widest">
+                    Scalable</div>
+                <div class="w-20 h-20 bg-purple-500/20 rounded-3xl flex items-center justify-center mb-8">
+                    <i class="fas fa-bullhorn text-purple-400 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Agency Power</h3>
+                <p class="text-slate-500 text-sm mb-10 flex-grow leading-relaxed">Full Meta Pixel integration and UTM
+                    attribution. Prove your marketing value with detailed month-end PDF reports.</p>
+                <a href="/solutions/growth"
+                    class="w-full py-4 rounded-3xl bg-purple-600/10 text-purple-400 font-bold hover:bg-purple-600 hover:text-white transition">Agency
+                    Demo</a>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div
+                class="glass-card p-12 rounded-[3.5rem] border border-emerald-500/10 hover:bg-emerald-500/[0.03] transition-all flex flex-col items-center">
+                <div class="w-20 h-20 bg-emerald-500/20 rounded-3xl flex items-center justify-center mb-8">
+                    <i class="fas fa-microscope text-emerald-400 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Industrial Safety</h3>
+                <p class="text-slate-500 text-sm mb-10 flex-grow leading-relaxed">Batch production API and
+                    anti-counterfeit protection. White-label the entire hub as your own internal brand.</p>
+                <a href="/solutions/pro"
+                    class="w-full py-4 rounded-3xl bg-emerald-600/10 text-emerald-400 font-bold hover:bg-emerald-600 hover:text-white transition">Brand
+                    Protection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Reach Stats -->
+    <section class="py-20 bg-indigo-600/5 rounded-[4rem] border border-indigo-500/10">
+        <div class="max-w-6xl mx-auto px-12 grid grid-cols-1 md:grid-cols-4 gap-12 text-center">
+            <div class="space-y-2">
+                <p class="text-4xl font-black text-white">0.3ms</p>
+                <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Redirect Speed</p>
+            </div>
+            <div class="space-y-2">
+                <p class="text-4xl font-black text-white">100%</p>
+                <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Mobile Detection</p>
+            </div>
+            <div class="space-y-2">
+                <p class="text-4xl font-black text-white">99%</p>
+                <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Brand Protection</p>
+            </div>
+            <div class="space-y-2">
+                <p class="text-4xl font-black text-white">24/7</p>
+                <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">AI Availability</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-32 text-center bg-gradient-to-t from-indigo-900/20 to-transparent rounded-t-[5rem]">
+        <h2 class="text-6xl font-black text-white mb-10">READY TO <span class="text-gradient">UPGRADE?</span></h2>
+        <p class="text-slate-500 text-lg mb-12 max-w-xl mx-auto">Join thousands of businesses already scanning their way
+            to success.</p>
+        <a href="/pricing"
+            class="btn-premium px-16 py-8 rounded-[2.5rem] text-2xl font-black text-white shadow-2xl inline-flex items-center group">
+            START YOUR JOURNEY
+            <i class="fas fa-arrow-right ml-4 group-hover:translate-x-2 transition-transform"></i>
+        </a>
+    </section>
+</div>
+{% endblock %}

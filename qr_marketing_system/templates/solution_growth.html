@@ -1,0 +1,157 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="space-y-32 py-20 px-6 max-w-7xl mx-auto">
+    <!-- Hero Section -->
+    <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="flex-1 space-y-8">
+            <span
+                class="bg-purple-500/10 text-purple-400 px-4 py-2 rounded-full text-sm font-bold tracking-widest uppercase border border-purple-500/20">Operations:
+                Agency Hub</span>
+            <h1 class="text-7xl font-black text-white leading-[0.9] tracking-tighter">THE <span
+                    class="text-gradient">ROI AUDIT</span> <br> STANDARD.</h1>
+            <p class="text-xl text-slate-400 leading-relaxed max-w-xl">Built for Ad Agencies and Marketing Teams. Manage
+                50+ campaigns with surgical precision. Deliver monthly PDF audit reports that prove your value to
+                clients.</p>
+            <div class="flex gap-4">
+                <a href="/register?plan=Growth"
+                    class="btn-premium px-12 py-6 rounded-[2rem] font-black text-xl text-white shadow-2xl bg-purple-600 shadow-purple-600/20">Scale
+                    Agency for $79/mo</a>
+            </div>
+        </div>
+        <div class="flex-1 relative">
+            <div
+                class="glass-card rounded-[3.5rem] p-12 border-purple-500/20 shadow-2xl relative overflow-hidden bg-purple-500/[0.03]">
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+                    <h3 class="font-black text-white text-xl tracking-tight">Campaign Audit</h3>
+                    <div
+                        class="px-3 py-1 bg-purple-500/20 rounded-lg text-purple-400 text-[10px] font-black uppercase tracking-widest">
+                        READY TO EXPORT</div>
+                </div>
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-slate-900/80 rounded-3xl border border-white/5">
+                            <p class="text-[10px] text-slate-500 font-black uppercase">UTM CLICKS</p>
+                            <p class="text-2xl font-black text-white">4,829</p>
+                        </div>
+                        <div class="p-6 bg-slate-900/80 rounded-3xl border border-white/5">
+                            <p class="text-[10px] text-slate-500 font-black uppercase">KPI REACHED</p>
+                            <p class="text-2xl font-black text-emerald-400">92%</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 bg-purple-600 rounded-3xl shadow-xl">
+                        <i class="fas fa-file-pdf text-2xl text-white"></i>
+                        <div class="flex-grow">
+                            <p class="text-xs font-bold text-white">August_Performance_Report.pdf</p>
+                            <p class="text-[10px] text-purple-200">Generated 2 mins ago</p>
+                        </div>
+                        <i class="fas fa-download text-white opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The 3-Step Result Pipeline -->
+    <section>
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-bold text-white mb-4">The <span class="text-gradient">Agency Workflow</span></h2>
+            <p class="text-slate-500">From billboard scan to client meeting in 3 steps.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="space-y-6 group">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-2xl font-black text-purple-400 border border-white/10 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    01</div>
+                <h3 class="text-xl font-bold text-white">Batch Configuration</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Set up up to 50 active campaigns simultaneously.
+                    Inject custom UTM parameters (Source, Medium, Campaign) into every single scan link automatically.
+                </p>
+            </div>
+            <div class="space-y-6 group">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-2xl font-black text-purple-400 border border-white/10 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    02</div>
+                <h3 class="text-xl font-bold text-white">Real-Time Auditing</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Watch the traffic stream in via your master dashboard.
+                    Filter by device, location, and IP to identify "Ghost Scans" and focus on real human engagement.</p>
+            </div>
+            <div class="space-y-6 group">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-2xl font-black text-purple-400 border border-white/10 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    03</div>
+                <h3 class="text-xl font-bold text-white">PDF Proof-of-Value</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Hit "Export Report." Our engine generates a beautiful,
+                    data-heavy PDF report that you can send directly to your client to justify their marketing spend.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section class="bg-slate-950 rounded-[4rem] p-16 border border-white/5 shadow-inner">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div class="space-y-10">
+                <h2 class="text-4xl font-bold text-white leading-tight">Growth <br> <span
+                        class="text-gradient">Capabilities.</span></h2>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-6">
+                        <div
+                            class="w-12 h-12 bg-purple-500/10 rounded-2xl flex items-center justify-center text-purple-400 shrink-0 border border-purple-500/10">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">50-Campaign Command Center</h4>
+                            <p class="text-sm text-slate-500">Manage your entire agency portfolio from a single login
+                                without performance throttling.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div
+                            class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-400 shrink-0 border border-blue-500/10">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Full Pixel Support</h4>
+                            <p class="text-sm text-slate-500">Every campaign includes the Professional Pixel engine for
+                                high-intent retargeting on social feeds.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div
+                            class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 shrink-0 border border-emerald-500/10">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Scientific Attribution</h4>
+                            <p class="text-sm text-slate-500">No more guessing. Know exactly which billboard or pamphlet
+                                generated which lead.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-12 rounded-[3.5rem] border border-white/10 text-center bg-purple-600/[0.02]">
+                <h3 class="text-2xl font-black text-white mb-8 italic">"The PDF reporting feature alone saves us 20
+                    hours a month in manual data entry."</h3>
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 border-2 border-purple-500"></div>
+                    <div class="text-left">
+                        <p class="text-white font-bold">David Miller</p>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Founder, Core Agencies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="text-center pb-20">
+        <h2 class="text-5xl font-black text-white mb-10">Stop Reporting Clicks. <br> Start Delivering <span
+                class="text-gradient">Evidence.</span></h2>
+        <a href="/register?plan=Growth"
+            class="btn-premium px-16 py-8 rounded-[2.5rem] font-black text-2xl text-white shadow-2xl inline-flex items-center group bg-purple-600">
+            DEPLOY AGENCY HUB
+            <i class="fas fa-chart-line ml-4 group-hover:translate-y-[-4px] transition-transform"></i>
+        </a>
+    </section>
+</div>
+{% endblock %}

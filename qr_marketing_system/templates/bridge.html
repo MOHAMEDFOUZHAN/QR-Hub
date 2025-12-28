@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ campaign.brand }} - Intelligence Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/font-awesome.min.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+
+    <!-- Meta Pixel Code (Dynamic) -->
+    {% if campaign.pixel_id %}
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '{{ campaign.pixel_id }}');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id={{ campaign.pixel_id }}&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    {% endif %}
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6 pb-20">
+
+    <div class="max-w-md w-full space-y-8">
+
+        <!-- Header / Verification -->
+        <div class="text-center fade-in">
+            <div
+                class="w-20 h-20 bg-indigo-600/20 rounded-3xl mx-auto flex items-center justify-center mb-6 border border-indigo-500/30">
+                <i class="fas fa-bolt text-3xl text-indigo-400"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold mb-2">{{ campaign.brand }}</h1>
+            {% if campaign.show_verification %}
+            <div
+                class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-4 py-1.5 rounded-full text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                <i class="fas fa-check-circle"></i>
+                <span>Genuine Product Verified</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- AI Chatbot Interface (Starter Plan Feature) -->
+        {% if campaign.ai_knowledge %}
+        <div class="glass-card rounded-[2rem] p-6 shadow-2xl relative overflow-hidden border border-white/5">
+            <div class="flex items-center space-x-4 mb-6">
+                <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center text-white">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-sm">Assistant Hubie</h3>
+                    <p class="text-[10px] text-slate-500">Powered by Gemini AI</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 mb-6 h-64 overflow-y-auto pr-2 custom-scrollbar text-sm" id="chatbox">
+                <div class="bg-indigo-600/20 border border-indigo-500/10 rounded-2xl p-4 text-slate-300">
+                    Hello! I'm the AI assistant for {{ campaign.brand }}. How can I help you today?
+                </div>
+            </div>
+
+            <div class="relative">
+                <input type="text" id="chatInput" placeholder="Ask anything about the shop..."
+                    class="w-full bg-slate-950/50 border border-white/10 rounded-2xl py-4 pl-5 pr-12 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                <button onclick="sendChatMessage()" id="sendBtn"
+                    class="absolute right-2 top-2 w-10 h-10 btn-premium rounded-xl flex items-center justify-center">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Lead Capture Form (Pro Plan Feature) -->
+        {% if campaign.collect_leads %}
+        <div class="glass-card rounded-[2rem] p-8 shadow-2xl border border-white/10">
+            <h3 class="text-xl font-bold mb-2">Secure Registration</h3>
+            <p class="text-slate-400 text-sm mb-6 leading-relaxed">Enter your details to register your purchase and
+                unlock your warranty.</p>
+
+            <form action="/capture_lead" method="POST" class="space-y-4">
+                <input type="hidden" name="campaign_id" value="{{ campaign.id }}">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase ml-2">Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required
+                        class="w-full bg-slate-950/50 border border-white/5 rounded-2xl p-4 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase ml-2">Email</label>
+                    <input type="email" name="email" placeholder="john@example.com" required
+                        class="w-full bg-slate-950/50 border border-white/5 rounded-2xl p-4 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <button type="submit"
+                    class="w-full btn-premium py-4 rounded-2xl font-bold text-sm shadow-xl shadow-indigo-500/20 mt-4">
+                    Activate Product
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- Secondary CTA -->
+        <div class="pt-4 text-center">
+            <a href="{{ final_url }}"
+                class="inline-flex items-center space-x-3 text-slate-500 hover:text-white transition text-xs font-bold uppercase tracking-widest">
+                <span>Talk to a Human on WhatsApp</span>
+                <i class="fas fa-chevron-right text-[10px]"></i>
+            </a>
+        </div>
+
+        <!-- Footer (White Label Feature) -->
+        {% if not campaign.user_rel or campaign.user_rel.plan.name != 'Pro/Enterprise' %}
+        <div class="text-center pt-10 space-y-2">
+            <p class="text-[10px] text-slate-600 uppercase tracking-[0.3em]">Built with <span
+                    class="text-indigo-500/50 font-bold">QRHub AI</span></p>
+            <p class="text-[8px] text-slate-700 uppercase tracking-[0.4em]">Powered by <span class="font-bold">Maple
+                    Pro</span></p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const chatbox = document.getElementById('chatbox');
+            const btn = document.getElementById('sendBtn');
+            const msg = input.value.trim();
+
+            if (!msg) return;
+
+            // Add User Bubble
+            const userDiv = document.createElement('div');
+            userDiv.className = "bg-white/5 border border-white/10 rounded-2xl p-4 text-white text-right ml-10";
+            userDiv.innerText = msg;
+            chatbox.appendChild(userDiv);
+
+            input.value = "";
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            chatbox.scrollTop = chatbox.scrollHeight;
+
+            // Typing Indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = "bg-indigo-600/10 rounded-2xl p-4 text-slate-400 text-xs italic";
+            typingDiv.innerText = "Hubie is thinking...";
+            chatbox.appendChild(typingDiv);
+
+            try {
+                const response = await fetch('/api/ai_chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ campaign_id: "{{ campaign.id }}", message: msg })
+                });
+                const data = await response.json();
+
+                chatbox.removeChild(typingDiv);
+
+                const aiDiv = document.createElement('div');
+                aiDiv.className = "bg-indigo-600/20 border border-indigo-500/10 rounded-2xl p-4 text-slate-300 mr-10";
+                aiDiv.innerText = data.response;
+                chatbox.appendChild(aiDiv);
+
+            } catch (err) {
+                chatbox.removeChild(typingDiv);
+                const errDiv = document.createElement('div');
+                errDiv.className = "text-rose-400 text-xs p-2 text-center";
+                errDiv.innerText = "Connection lost. Please try again.";
+                chatbox.appendChild(errDiv);
+            }
+
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        // Allow Enter key
+        document.getElementById('chatInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    </script>
+</body>
+
+</html>
